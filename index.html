@@ -1,391 +1,183 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lagosta</title>
-<style>
-  :root{
-    --bg: #204b34;
-    --ink: #bfe4ff;
-  }
-
-  *{ box-sizing: border-box; }
-
-  html, body{
-    margin: 0;
-    padding: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: Georgia, "Times New Roman", serif;
-    transition: background-color 0.4s ease, color 0.4s ease;
-  }
-
-  body{
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    padding-top: 10px;
-  }
-
-  @media (min-width: 900px){
-    body{
-      align-items: center;
-      padding-top: 0;
-    }
-  }
-
-  .page{
-    width: 100%;
-    max-width: 460px;
-    padding: 56px 28px 64px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  /* ---------- Logo ---------- */
-
-  .logo{
-    display: flex;
-    align-items: center;
-    height: 90px;
-    margin: 0 auto 88px;
-    cursor: pointer;
-    position: relative;
-  }
-
-  .logo-letter{
-    width: 42px;
-    height: 42px;
-    min-width: 42px;
-    border-radius: 50%;
-    border: 1.4px solid var(--ink);
-    background: var(--bg);
-    color: var(--ink);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    line-height: 1;
-    transform: translateY(0);
-    animation-name: bob;
-    animation-timing-function: ease-in-out;
-    animation-iteration-count: infinite;
-    margin: 0 -5px;
-    transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
-    position: relative;
-    z-index: 1;
-  }
-
-  @media (min-width: 400px){
-    .logo-letter{ width: 48px; height: 48px; min-width: 48px; font-size: 18px; margin: 0 -6px; }
-  }
-
-  .logo-press{
-    position: absolute;
-    top: 50%;
-    left: 0;
-    font-size: 14px;
-    font-style: italic;
-    letter-spacing: 0.02em;
-    color: var(--ink);
-    transform: translate(-50%, -50%);
-    z-index: 0;
-    white-space: nowrap;
-    transition: color 0.4s ease;
-    pointer-events: none;
-  }
-
-  @media (min-width: 400px){
-    .logo-press{ font-size: 15px; }
-  }
-
-  @keyframes bob{
-    0%   { transform: translateY(0); }
-    12%  { transform: translateY(-26px); }
-    24%  { transform: translateY(0); }
-    62%  { transform: translateY(0); }
-    76%  { transform: translateY(13px); }
-    88%  { transform: translateY(0); }
-    100% { transform: translateY(0); }
-  }
-
-  /* ---------- Sections ---------- */
-
-  .sections{
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
-  }
-
-  .section{
-    text-align: center;
-  }
-
-  .section h2{
-    font-size: 15px;
-    font-weight: normal;
-    font-style: italic;
-    margin: 0 0 12px;
-    letter-spacing: 0.02em;
-  }
-
-  .section p{
-    margin: 0;
-    font-size: 17px;
-    line-height: 1.6;
-  }
-
-  .section p + p{
-    margin-top: 6px;
-  }
-
-  a.project-link,
-  a.mail-link{
-    color: var(--ink);
-    text-decoration: none;
-    border-bottom: 1px solid var(--ink);
-    font-size: 17px;
-    padding-bottom: 1px;
-    transition: color 0.4s ease, border-color 0.4s ease;
-  }
-
-  /* ---------- Newsletter form ---------- */
-
-  .newsletter-form{
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin: 4px auto 0;
-  }
-
-  .newsletter-form input[type="email"]{
-    width: 100%;
-    font-family: inherit;
-    font-size: 15px;
-    padding: 10px 16px;
-    border: 1.4px solid var(--ink);
-    background: var(--bg);
-    color: var(--ink);
-    border-radius: 24px;
-    transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
-  }
-
-  .newsletter-form input[type="email"]::placeholder{
-    color: var(--ink);
-    opacity: 0.7;
-    font-style: italic;
-  }
-
-  .newsletter-form input[type="email"]:focus{
-    outline: 2px solid var(--ink);
-    outline-offset: 2px;
-  }
-
-  .newsletter-form button{
-    font-family: inherit;
-    font-size: 16px;
-    padding: 10px 12px;
-    border: 1.4px solid var(--ink);
-    border-radius: 24px;
-    background: var(--ink);
-    color: var(--bg);
-    cursor: pointer;
-    transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
-  }
-
-  .newsletter-form button:hover{
-    background: transparent;
-    color: var(--ink);
-  }
-
-  .newsletter-form button:disabled{
-    opacity: 0.6;
-    cursor: default;
-  }
-
-  .newsletter-form button:disabled:hover{
-    background: var(--ink);
-    color: var(--bg);
-  }
-
-  .newsletter-note{
-    font-size: 13px;
-    margin-top: 8px;
-    min-height: 16px;
-    font-style: italic;
-  }
-
-  @media (prefers-reduced-motion: reduce){
-    .logo-letter{ animation: none; }
-  }
-</style>
+<title>Lagosta.Press</title>
+<meta name="description" content="Lagosta.Press — independent art publishing from Amsterdam.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cossette+Titre:wght@400;700&family=Fira+Code:wght@400&display=swap" rel="stylesheet">
 <script>
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
 posthog.init('phc_BPheaw5UJuMNDNGbrvy6KgBWWTsx3HJW5XJjXBpmrszc',{api_host:'https://us.i.posthog.com',persistence:'memory',person_profiles:'identified_only',capture_pageview:true,disable_session_recording:true});
 </script>
+<style>
+:root{--ink:#111;--bg:#fff;--u:calc(100vw / 1440)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:"Cossette Titre","Fira Code",serif;font-weight:400;min-height:100vh;overflow-x:hidden}
+a{color:inherit}
+.page{position:relative;padding:calc(var(--u) * 72) calc(var(--u) * 98) calc(var(--u) * 140);max-width:calc(var(--u) * 900)}
+h1{margin:0 0 calc(var(--u) * 64);font-weight:700;text-transform:uppercase;font-size:calc(var(--u) * 96);line-height:.95;letter-spacing:-.01em}
+h2{margin:0 0 calc(var(--u) * 14);font-family:"Fira Code",monospace;font-weight:400;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#777}
+section{margin-bottom:calc(var(--u) * 56)}
+.list{list-style:none;margin:0;padding:0}
+.list li{border-top:1px solid #111}
+.list li:last-child{border-bottom:1px solid #111}
+.list a{display:flex;align-items:baseline;justify-content:space-between;gap:24px;min-height:calc(var(--u) * 64);padding:calc(var(--u) * 12) calc(var(--u) * 14);text-decoration:none;font-size:calc(var(--u) * 40)}
+.list a em{font-style:normal;font-size:calc(var(--u) * 19);color:transparent;-webkit-text-stroke:.8px #111}
+.list a:hover{background:#111;color:#fff}
+.list a:hover em{-webkit-text-stroke-color:#fff}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u) * 10) calc(var(--u) * 16);font-size:calc(var(--u) * 40)}
+.links a{text-decoration:none;color:transparent;-webkit-text-stroke:.8px #111;transition:color .15s}
+.links a:hover{color:#111}
+.sep{display:inline-block;width:calc(var(--u) * 14);height:calc(var(--u) * 14);background:var(--c,#111)}
+.sep.p1{border-radius:50%}.sep.p2{transform:rotate(45deg)}
+.nl{font-size:calc(var(--u) * 40);line-height:1.35}
+.nl input{font:inherit;border:0;border-bottom:1px solid #111;background:transparent;width:calc(var(--u) * 470);max-width:100%;padding:0 4px;outline:none;color:#111}
+.nl input::placeholder{color:#bbb}
+.nl button{font:inherit;font-size:calc(var(--u) * 24);border:0;cursor:pointer;color:#111;background:var(--c);padding:calc(var(--u) * 10) calc(var(--u) * 26);margin-left:calc(var(--u) * 12);vertical-align:middle}
+.nl button.p1{border-radius:999px}.nl button.p3{clip-path:polygon(8% 0,100% 0,92% 100%,0 100%)}
+.nl button:hover{background:transparent;outline:1px solid #111}
+.nl button:disabled{opacity:.5;cursor:default}
+.note{font-family:"Fira Code",monospace;font-size:12px;color:#777;min-height:1em;margin-top:10px}
+.ball{--r:60;position:fixed;left:0;top:0;width:calc(var(--s) * var(--r) * 2px);height:calc(var(--s) * var(--r) * 2px);margin:calc(var(--s) * var(--r) * -1px) 0 0 calc(var(--s) * var(--r) * -1px);display:grid;place-items:center;background:var(--c);color:var(--t);mix-blend-mode:difference;font-weight:700;font-size:calc(var(--s) * var(--r) * 1.05px);line-height:1;cursor:grab;user-select:none;touch-action:none;z-index:5;will-change:transform}
+.ball span{display:block;transform:translateY(.06em)}
+.ball.sh0{border-radius:50%}
+.ball.sh1{clip-path:polygon(50% 0,100% 38%,81% 100%,19% 100%,0 38%)}
+.ball.sh2{clip-path:var(--star)}
+.ball.sh3{border-radius:22%}
+.ball:active{cursor:grabbing}
+@media(max-width:820px){
+  .page{padding:28px 20px 120px;max-width:none}
+  h1{font-size:44px;margin-bottom:36px}
+  section{margin-bottom:36px}
+  .list a{font-size:24px;min-height:52px;padding:10px 6px}
+  .list a em{font-size:14px}
+  .links{font-size:26px;gap:8px 12px}
+  .sep{width:10px;height:10px}
+  .nl{font-size:24px}
+  .nl input{width:100%;margin-top:6px}
+  .nl button{font-size:18px;padding:8px 18px;margin:14px 0 0}
+}
+</style>
 </head>
 <body>
+<main class="page">
+  <h1>Lagosta.Press</h1>
 
-<div class="page">
+  <section>
+    <h2>Projects</h2>
+    <ul class="list">
+      <li><a href="https://www.lobsterislobster.online" target="_blank" rel="noopener">Lobster is Lobster <em>game</em></a></li>
+      <li><a href="https://artbookfairdatabase.lagosta.press" target="_blank" rel="noopener">Art Book Fair Database <em>map</em></a></li>
+    </ul>
+  </section>
 
-  <div class="logo" id="logo" role="button" tabindex="0" aria-label="Lagosta — clique para mudar as cores"></div>
-
-  <div class="sections">
-
-    <div class="section">
-      <h2>Projects</h2>
-      <p><a class="project-link" href="https://www.lobsterislobster.online" target="_blank" rel="noopener">Lobster is Lobster</a></p>
+  <section>
+    <h2>Contact</h2>
+    <div class="links">
+      <a href="mailto:hello@lagosta.press">hello@lagosta.press</a>
+      <i class="sep"></i>
+      <a href="https://www.instagram.com/lagosta.press" target="_blank" rel="noopener">@lagosta.press</a>
     </div>
+  </section>
 
-    <div class="section">
-      <h2>Contact</h2>
-      <p><a class="mail-link" href="mailto:hello@lagosta.press">hello@lagosta.press</a></p>
-      <p><a class="mail-link" href="https://www.instagram.com/lagosta.press" target="_blank" rel="noopener">@lagosta.press</a></p>
-    </div>
-
-    <div class="section">
-      <h2>Newsletter</h2>
-      <form class="newsletter-form" id="newsletter-form">
-        <input type="email" id="newsletter-email" placeholder="leave your email, we'll be in touch" required>
-        <button type="submit">Submit</button>
-      </form>
-      <p class="newsletter-note" id="newsletter-note"></p>
-    </div>
-
-  </div>
-
-</div>
+  <section>
+    <h2>Newsletter</h2>
+    <form class="nl" id="nl">
+      Leave your email, we'll be in touch:
+      <input type="email" id="nl-email" placeholder="you@email.com" required aria-label="Email">
+      <button type="submit" id="nl-btn">Send it</button>
+    </form>
+    <p class="note" id="nl-note"></p>
+  </section>
+</main>
 
 <script>
-  // LAGOSTA logo — arranged in a row, each letter bobbing on its own timing
-  const word = ['L', 'A', 'G', 'O', 'S', 'T', 'A'];
-  const logo = document.getElementById('logo');
-  const letterEls = [];
+// ---------- palette (light riso inks only; never black backgrounds) ----------
+const PAL=['#ff48b0','#ffe800','#ff6c2f','#82d8d5','#ffb511','#e3ed55'];
+const inv=h=>'#'+(0xffffff^parseInt(h.slice(1),16)).toString(16).padStart(6,'0');
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
-  word.forEach((char) => {
-    const el = document.createElement('div');
-    el.className = 'logo-letter';
-    el.textContent = char;
+// star clip-path
+{const p=[];for(let i=0;i<24;i++){const r=i%2?38:50,a=Math.PI*i/12-Math.PI/2;p.push((50+r*Math.cos(a)).toFixed(1)+'% '+(50+r*Math.sin(a)).toFixed(1)+'%')}
+ document.documentElement.style.setProperty('--star','polygon('+p.join(',')+')')}
 
-    const duration = 4.5 + Math.random() * 3; // 4.5s - 7.5s
-    const delay = Math.random() * 6;           // 0s - 6s
-    el.style.animationDuration = duration + 's';
-    el.style.animationDelay = '-' + delay + 's';
+// random shapes/colours for separators and button
+document.querySelectorAll('.sep').forEach(s=>{s.classList.add(pick(['p1','p2','p3']));s.style.setProperty('--c',pick(PAL))});
+const btn=document.getElementById('nl-btn');btn.classList.add(pick(['p1','p2','p3']));btn.style.setProperty('--c',pick(PAL));
 
-    logo.appendChild(el);
-    letterEls.push(el);
-  });
+// ---------- bouncing LAGOSTA letters ----------
+const WORD='LAGOSTA'.split('');
+const RAD=[64,58,62,66,56,60,64];
+let S=1;
+const balls=WORD.map((ch,i)=>{
+  const el=document.createElement('div');
+  el.className='ball sh'+pick([0,0,1,2,3]);
+  el.innerHTML='<span>'+ch+'</span>';
+  el.style.setProperty('--r',RAD[i]);
+  document.body.appendChild(el);
+  return {el,r:RAD[i],x:0,y:0,vx:0,vy:0,a:0,w:(Math.random()-.5)*40};
+});
+function recolor(){const c=shuffle(PAL.concat(PAL));balls.forEach((b,i)=>{b.el.style.setProperty('--c',inv(c[i]));b.el.style.setProperty('--t',inv('#111111'))})}
+function scale(){S=Math.max(.45,Math.min(1.1,innerWidth/1440*1.05));document.documentElement.style.setProperty('--s',S)}
+scale();recolor();
+balls.forEach((b,i)=>{const n=balls.length,lo=innerWidth<820?.12:.4,hi=.94;b.x=innerWidth*(lo+(hi-lo)*i/(n-1));b.y=-120-i*70-Math.random()*40;b.vx=0});
 
-  // Hidden word "PRESS" sits behind the AGOST circles (indices 1-5) and only
-  // peeks out for an instant while a circle bounces away from its resting spot.
-  const pressWord = ['P', 'R', 'E', 'S', 'S'];
-  const pressIndices = [1, 2, 3, 4, 5]; // A, G, O, S, T
-  const pressEls = pressWord.map((char) => {
-    const span = document.createElement('span');
-    span.className = 'logo-press';
-    span.textContent = char;
-    span.setAttribute('aria-hidden', 'true');
-    logo.appendChild(span);
-    return span;
-  });
+let mx=-1e4,my=-1e4,pmx=0,pmy=0,drag=null;
+addEventListener('pointermove',e=>{pmx=mx;pmy=my;mx=e.clientX;my=e.clientY});
+balls.forEach(b=>{
+  b.el.addEventListener('pointerdown',e=>{drag=b;b.el.setPointerCapture(e.pointerId);b.moved=0});
+  b.el.addEventListener('pointerup',e=>{if(drag===b){if(b.moved<4)recolor();drag=null}});
+});
+addEventListener('resize',scale);
 
-  function positionPressLetters(){
-    const logoRect = logo.getBoundingClientRect();
-    pressIndices.forEach((letterIndex, i) => {
-      const rect = letterEls[letterIndex].getBoundingClientRect();
-      const centerX = rect.left + rect.width / 2 - logoRect.left;
-      pressEls[i].style.left = centerX + 'px';
-    });
+let last=performance.now();
+function step(t){
+  const dt=Math.min(.033,(t-last)/1000);last=t;
+  const W=innerWidth,H=innerHeight,g=520*S;
+  for(const b of balls){
+    const R=b.r*S;
+    if(drag===b){const nx=mx,ny=my;b.vx=(nx-b.x)/dt*.5;b.vy=(ny-b.y)/dt*.5;b.moved+=Math.abs(nx-b.x)+Math.abs(ny-b.y);b.x=nx;b.y=ny;continue}
+    b.vy+=g*dt;b.vx*=1-.18*dt;b.vy*=1-.18*dt;
+    // mouse kick
+    const dx=b.x-mx,dy=b.y-my,d=Math.hypot(dx,dy);
+    if(d<R&&!drag){const sp=Math.hypot(mx-pmx,my-pmy);const k=Math.min(900,120+sp*25);b.vx+=dx/(d||1)*k*dt*8;b.vy+=dy/(d||1)*k*dt*8-40;b.w+=(Math.random()-.5)*120}
+    b.x+=b.vx*dt;b.y+=b.vy*dt;b.a+=b.w*dt;b.w*=1-.4*dt;
+    if(b.x<R){b.x=R;b.vx=Math.abs(b.vx)*.9}
+    if(b.x>W-R){b.x=W-R;b.vx=-Math.abs(b.vx)*.9}
+    if(b.y>H-R){b.y=H-R;b.vy=-Math.abs(b.vy)*.68;b.w+=b.vx*.05;if(Math.abs(b.vy)<12)b.vy=0}
   }
-
-  positionPressLetters();
-
-  // Make the email field + submit button match the logo's width exactly
-  const newsletterForm = document.getElementById('newsletter-form');
-
-  function matchFormWidthToLogo(){
-    newsletterForm.style.width = logo.getBoundingClientRect().width + 'px';
+  // collisions
+  for(let i=0;i<balls.length;i++)for(let j=i+1;j<balls.length;j++){
+    const a=balls[i],c=balls[j],dx=c.x-a.x,dy=c.y-a.y,d=Math.hypot(dx,dy),m=(a.r+c.r)*S*.92;
+    if(d>0&&d<m){const nx=dx/d,ny=dy/d,o=(m-d)/2;
+      if(a!==drag){a.x-=nx*o;a.y-=ny*o}if(c!==drag){c.x+=nx*o;c.y+=ny*o}
+      const rv=(c.vx-a.vx)*nx+(c.vy-a.vy)*ny;
+      if(rv<0){const imp=-1.53*rv/2;if(a!==drag){a.vx-=imp*nx;a.vy-=imp*ny}if(c!==drag){c.vx+=imp*nx;c.vy+=imp*ny}}}
   }
+  for(const b of balls)b.el.style.transform='translate('+b.x+'px,'+b.y+'px) rotate('+b.a+'deg)';
+  requestAnimationFrame(step);
+}
+requestAnimationFrame(step);
 
-  function handleResize(){
-    matchFormWidthToLogo();
-    positionPressLetters();
-  }
-
-  matchFormWidthToLogo();
-  window.addEventListener('resize', handleResize);
-
-  // Clicking (or pressing Enter/Space on) the logo toggles between the two palettes
-  const palettes = [
-    { bg: '#204b34', ink: '#bfe4ff' }, // green / light blue (default)
-    { bg: '#bfe4ff', ink: '#204b34' }, // light blue / green (negative)
-  ];
-  let paletteIndex = 0;
-
-  function applyPalette(i){
-    document.documentElement.style.setProperty('--bg', palettes[i].bg);
-    document.documentElement.style.setProperty('--ink', palettes[i].ink);
-  }
-
-  function cyclePalette(){
-    paletteIndex = (paletteIndex + 1) % palettes.length;
-    applyPalette(paletteIndex);
-  }
-
-  logo.addEventListener('click', cyclePalette);
-  logo.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      cyclePalette();
-    }
-  });
-
-  // Newsletter form — submits to Kit (kit.com, formerly ConvertKit)
-  const KIT_FORM_ID = '9911637';
-  const KIT_ENDPOINT = `https://app.kit.com/forms/${KIT_FORM_ID}/subscriptions`;
-
-  const form = document.getElementById('newsletter-form');
-  const note = document.getElementById('newsletter-note');
-  const emailInput = document.getElementById('newsletter-email');
-  const submitButton = form.querySelector('button[type="submit"]');
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const email = emailInput.value.trim();
-    if (!email) return;
-
-    const originalLabel = submitButton.textContent;
-    submitButton.disabled = true;
-    submitButton.textContent = '...';
-    note.textContent = '';
-
-    try {
-      const response = await fetch(KIT_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
-          'Accept': 'application/json',
-        },
-        body: new URLSearchParams({ email_address: email }),
-      });
-
-      if (response.ok) {
-        note.textContent = "Thanks — you're in.";
-        form.reset();
-      } else {
-        note.textContent = 'Something went wrong. Try again in a moment.';
-      }
-    } catch (err) {
-      note.textContent = 'Something went wrong. Try again in a moment.';
-    } finally {
-      submitButton.disabled = false;
-      submitButton.textContent = originalLabel;
-    }
-  });
+// ---------- newsletter (Kit) ----------
+const KIT_FORM_ID='9911637';
+const KIT_ENDPOINT='https://app.kit.com/forms/'+KIT_FORM_ID+'/subscriptions';
+const form=document.getElementById('nl'),note=document.getElementById('nl-note'),email=document.getElementById('nl-email');
+form.addEventListener('submit',async e=>{
+  e.preventDefault();const v=email.value.trim();if(!v)return;
+  const lbl=btn.textContent;btn.disabled=true;btn.textContent='...';note.textContent='';
+  try{
+    const r=await fetch(KIT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded','Accept':'application/json'},body:new URLSearchParams({email_address:v})});
+    note.textContent=r.ok?"Thanks — you're in.":'Something went wrong. Try again in a moment.';
+    if(r.ok)form.reset();
+  }catch(err){note.textContent='Something went wrong. Try again in a moment.'}
+  finally{btn.disabled=false;btn.textContent=lbl}
+});
 </script>
-
 </body>
 </html>
