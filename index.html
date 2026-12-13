@@ -55,7 +55,8 @@
     border-radius: 4px;
   }
   .name:focus-visible{ outline: 2px solid var(--ink); outline-offset: 4px; }
-  .name span{ transition: color 0.9s ease; }
+  .name span, .sym{ transition: color 0.9s ease; }
+  .sym{ display: inline-block; margin: 0 0.03em; font-family: "Cossette Titre", "Apple Symbols", "Segoe UI Symbol", "DejaVu Sans", sans-serif; font-size: 0.52em; vertical-align: 0.32em; animation: spin 48s linear infinite; }
 
   .about a{
     color: var(--ink);
@@ -92,8 +93,8 @@
 
   .newsletter-form button{
     font: inherit;
-    font-size: 0.42em;
-    vertical-align: 0.45em;
+    font-size: 0.34em;
+    vertical-align: 0.62em;
     width: 2.3em;
     height: 2.3em;
     line-height: 1;
@@ -107,9 +108,9 @@
     transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
   }
   .newsletter-form button:hover{ background: transparent; color: var(--ink); }
-  .newsletter-form button .ok{ display: inline-block; animation: spin 7s linear infinite; }
+  .newsletter-form button .ok{ display: inline-block; }
   @keyframes spin{ to{ transform: rotate(360deg); } }
-  @media (prefers-reduced-motion: reduce){ .newsletter-form button .ok{ animation: none; } }
+  @media (prefers-reduced-motion: reduce){ .sym{ animation: none; } }
   .newsletter-form button:disabled{ opacity: 0.6; cursor: default; }
 
   .newsletter-note{
@@ -128,7 +129,7 @@ posthog.init('phc_BPheaw5UJuMNDNGbrvy6KgBWWTsx3HJW5XJjXBpmrszc',{api_host:'https
 
 <div class="page">
   <div class="about">
-    <span class="name" id="name" role="button" tabindex="0" aria-label="Lagosta — click anywhere to flip the colours">LAGOSTA</span> is a publishing house in the making that puts a few projects out into the world, like the
+    <span class="name" id="name" role="button" tabindex="0" aria-label="Lagosta — click anywhere to flip the colours">LAGOSTA</span> is a publishing house in development that, <span class="sym" aria-hidden="true">✶︎</span>for now<span class="sym" aria-hidden="true">✶︎</span>, puts a few projects out there, like the
     <a href="https://artbookfairdatabase.lagosta.press" target="_blank" rel="noopener">Art Book Fair Database</a>
     and
     <a href="https://www.lobsterislobster.online" target="_blank" rel="noopener">Lobster is Lobster</a>.
@@ -136,7 +137,7 @@ posthog.init('phc_BPheaw5UJuMNDNGbrvy6KgBWWTsx3HJW5XJjXBpmrszc',{api_host:'https
     follow <a href="https://www.instagram.com/lagosta.press" target="_blank" rel="noopener">@lagosta.press</a>,
     or leave your email
     <form class="newsletter-form" id="newsletter-form"><input type="email" id="newsletter-email" placeholder="you@email.com" aria-label="Your email" required><button type="submit" aria-label="Subscribe"><span class="ok">OK</span></button></form>
-    and we’ll be in touch.
+    and we’ll be in touch whenever there’s news.
   </div>
   <p class="newsletter-note" id="newsletter-note" aria-live="polite"></p>
 </div>
@@ -145,14 +146,16 @@ posthog.init('phc_BPheaw5UJuMNDNGbrvy6KgBWWTsx3HJW5XJjXBpmrszc',{api_host:'https
 {
   // LAGOSTA — split into letters, each one cycling through the hue wheel at its own offset
   const name = document.getElementById('name');
-  const letters = name.textContent.split('').map((ch) => {
+  const nameLetters = name.textContent.split('').map((ch) => {
     const s = document.createElement('span');
     s.textContent = ch;
     s.setAttribute('aria-hidden', 'true');
     return s;
   });
   name.textContent = '';
-  letters.forEach((s) => name.appendChild(s));
+  nameLetters.forEach((s) => name.appendChild(s));
+  // the little symbols in the text join the colour game too
+  const letters = nameLetters.concat(Array.from(document.querySelectorAll('.sym')));
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const rand = (a, b) => a + Math.random() * (b - a);
@@ -163,18 +166,23 @@ posthog.init('phc_BPheaw5UJuMNDNGbrvy6KgBWWTsx3HJW5XJjXBpmrszc',{api_host:'https
 
   function colourFor(i){
     const base = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--light'));
-    const light = base + rand(-12, 8);
-    const sat = rand(35, 100);
+    // wide, uneven swings: muddy greys next to acid tones, pale next to dark
+    const light = base + (Math.random() < 0.5 ? rand(-26, -6) : rand(4, 20));
+    const sat = Math.random() < 0.35 ? rand(5, 30) : rand(70, 100);
     return `hsl(${hues[i]}, ${sat}%, ${light}%)`;
   }
 
   function recolour(i){
     hues[i] = (hues[i] + rand(70, 290)) % 360; // jump far from the last colour
+    // some changes melt slowly, others snap
+    letters[i].style.transitionDuration = (Math.random() < 0.3 ? 0 : rand(0.3, 1.6)) + 's';
     letters[i].style.color = colourFor(i);
   }
 
   function schedule(i){
-    setTimeout(() => { recolour(i); schedule(i); }, rand(500, 2600));
+    // mostly calm, now and then a quick stutter
+    const wait = Math.random() < 0.2 ? rand(90, 260) : rand(600, 3200);
+    setTimeout(() => { recolour(i); schedule(i); }, wait);
   }
 
   function paint(){ letters.forEach((s, i) => { s.style.color = colourFor(i); }); }
