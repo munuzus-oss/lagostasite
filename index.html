@@ -1,13 +1,16 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lagosta</title>
+<title>Lagosta Press</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cossette+Titre:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg: #204b34;
     --ink: #bfe4ff;
+    --light: 66%; /* lightness of the LAGOSTA letters, darker on the light palette */
   }
 
   *{ box-sizing: border-box; }
@@ -17,209 +20,103 @@
     padding: 0;
     background: var(--bg);
     color: var(--ink);
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: "Cossette Titre", Helvetica, Arial, sans-serif;
     transition: background-color 0.4s ease, color 0.4s ease;
   }
 
   body{
     min-height: 100vh;
+    min-height: 100svh;
     display: flex;
+    align-items: center;
     justify-content: center;
-    padding-top: 10px;
-  }
-
-  @media (min-width: 900px){
-    body{
-      align-items: center;
-      padding-top: 0;
-    }
   }
 
   .page{
     width: 100%;
-    max-width: 460px;
-    padding: 56px 28px 64px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    max-width: 980px;
+    padding: 48px 24px 56px;
   }
 
-  /* ---------- Logo ---------- */
-
-  .logo{
-    display: flex;
-    align-items: center;
-    height: 90px;
-    margin: 0 auto 88px;
-    cursor: pointer;
-    position: relative;
-  }
-
-  .logo-letter{
-    width: 42px;
-    height: 42px;
-    min-width: 42px;
-    border-radius: 50%;
-    border: 1.4px solid var(--ink);
-    background: var(--bg);
-    color: var(--ink);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    line-height: 1;
-    transform: translateY(0);
-    animation-name: bob;
-    animation-timing-function: ease-in-out;
-    animation-iteration-count: infinite;
-    margin: 0 -5px;
-    transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
-    position: relative;
-    z-index: 1;
-  }
-
-  @media (min-width: 400px){
-    .logo-letter{ width: 48px; height: 48px; min-width: 48px; font-size: 18px; margin: 0 -6px; }
-  }
-
-  .logo-press{
-    position: absolute;
-    top: 50%;
-    left: 0;
-    font-size: 14px;
-    font-style: italic;
-    letter-spacing: 0.02em;
-    color: var(--ink);
-    transform: translate(-50%, -50%);
-    z-index: 0;
-    white-space: nowrap;
-    transition: color 0.4s ease;
-    pointer-events: none;
-  }
-
-  @media (min-width: 400px){
-    .logo-press{ font-size: 15px; }
-  }
-
-  @keyframes bob{
-    0%   { transform: translateY(0); }
-    12%  { transform: translateY(-26px); }
-    24%  { transform: translateY(0); }
-    62%  { transform: translateY(0); }
-    76%  { transform: translateY(13px); }
-    88%  { transform: translateY(0); }
-    100% { transform: translateY(0); }
-  }
-
-  /* ---------- Sections ---------- */
-
-  .sections{
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
-  }
-
-  .section{
-    text-align: center;
-  }
-
-  .section h2{
-    font-size: 15px;
-    font-weight: normal;
-    font-style: italic;
-    margin: 0 0 12px;
-    letter-spacing: 0.02em;
-  }
-
-  .section p{
+  .about{
     margin: 0;
-    font-size: 17px;
-    line-height: 1.6;
+    font-size: clamp(34px, 8.4vw, 64px);
+    line-height: 1.14;
+    text-align: center;
+    text-wrap: pretty;
   }
 
-  .section p + p{
-    margin-top: 6px;
+  /* LAGOSTA — capitals, each letter drifting through colours */
+  body{ cursor: pointer; }
+  .about a, .newsletter-form input{ cursor: auto; }
+  .about a{ cursor: pointer; }
+  .name{
+    white-space: nowrap;
+    border-radius: 4px;
   }
+  .name:focus-visible{ outline: 2px solid var(--ink); outline-offset: 4px; }
+  .name span{ transition: color 0.9s ease; }
 
-  a.project-link,
-  a.mail-link{
+  .about a{
     color: var(--ink);
     text-decoration: none;
-    border-bottom: 1px solid var(--ink);
-    font-size: 17px;
-    padding-bottom: 1px;
+    border-bottom: 2px solid var(--ink);
     transition: color 0.4s ease, border-color 0.4s ease;
   }
-
-  /* ---------- Newsletter form ---------- */
-
-  .newsletter-form{
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin: 4px auto 0;
+  /* hover: letters turn into outlines only */
+  .about a:hover,
+  .about a:focus-visible{
+    color: transparent;
+    -webkit-text-stroke: 1.2px var(--ink);
+    outline: none;
   }
+
+  /* newsletter field lives inside the sentence */
+  .newsletter-form{ display: inline; white-space: nowrap; }
 
   .newsletter-form input[type="email"]{
-    width: 100%;
-    font-family: inherit;
-    font-size: 15px;
-    padding: 10px 16px;
-    border: 1.4px solid var(--ink);
-    background: var(--bg);
+    font: inherit;
+    width: 7em;
+    max-width: 62vw;
+    padding: 0 2px;
+    border: 0;
+    border-bottom: 2px solid var(--ink);
+    border-radius: 0;
+    background: transparent;
     color: var(--ink);
-    border-radius: 24px;
-    transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+    text-align: center;
+    transition: color 0.4s ease, border-color 0.4s ease;
   }
-
-  .newsletter-form input[type="email"]::placeholder{
-    color: var(--ink);
-    opacity: 0.7;
-    font-style: italic;
-  }
-
-  .newsletter-form input[type="email"]:focus{
-    outline: 2px solid var(--ink);
-    outline-offset: 2px;
-  }
+  .newsletter-form input[type="email"]::placeholder{ color: var(--ink); opacity: 0.45; }
+  .newsletter-form input[type="email"]:focus{ outline: none; border-bottom-width: 3px; }
 
   .newsletter-form button{
-    font-family: inherit;
-    font-size: 16px;
-    padding: 10px 12px;
-    border: 1.4px solid var(--ink);
-    border-radius: 24px;
+    font: inherit;
+    font-size: 0.42em;
+    vertical-align: 0.45em;
+    width: 2.3em;
+    height: 2.3em;
+    line-height: 1;
+    padding: 0;
+    margin-left: 0.15em;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
     background: var(--ink);
     color: var(--bg);
     cursor: pointer;
     transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
   }
-
-  .newsletter-form button:hover{
-    background: transparent;
-    color: var(--ink);
-  }
-
-  .newsletter-form button:disabled{
-    opacity: 0.6;
-    cursor: default;
-  }
-
-  .newsletter-form button:disabled:hover{
-    background: var(--ink);
-    color: var(--bg);
-  }
+  .newsletter-form button:hover{ background: transparent; color: var(--ink); }
+  .newsletter-form button .ok{ display: inline-block; animation: spin 7s linear infinite; }
+  @keyframes spin{ to{ transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce){ .newsletter-form button .ok{ animation: none; } }
+  .newsletter-form button:disabled{ opacity: 0.6; cursor: default; }
 
   .newsletter-note{
-    font-size: 13px;
-    margin-top: 8px;
-    min-height: 16px;
-    font-style: italic;
-  }
-
-  @media (prefers-reduced-motion: reduce){
-    .logo-letter{ animation: none; }
+    font-size: 20px;
+    margin: 22px 0 0;
+    min-height: 24px;
+    text-align: center;
   }
 </style>
 <script>
@@ -230,113 +127,84 @@ posthog.init('phc_BPheaw5UJuMNDNGbrvy6KgBWWTsx3HJW5XJjXBpmrszc',{api_host:'https
 <body>
 
 <div class="page">
-
-  <div class="logo" id="logo" role="button" tabindex="0" aria-label="Lagosta — clique para mudar as cores"></div>
-
-  <div class="sections">
-
-    <div class="section">
-      <h2>Projects</h2>
-      <p><a class="project-link" href="https://www.lobsterislobster.online" target="_blank" rel="noopener">Lobster is Lobster</a></p>
-    </div>
-
-    <div class="section">
-      <h2>Contact</h2>
-      <p><a class="mail-link" href="mailto:hello@lagosta.press">hello@lagosta.press</a></p>
-      <p><a class="mail-link" href="https://www.instagram.com/lagosta.press" target="_blank" rel="noopener">@lagosta.press</a></p>
-    </div>
-
-    <div class="section">
-      <h2>Newsletter</h2>
-      <form class="newsletter-form" id="newsletter-form">
-        <input type="email" id="newsletter-email" placeholder="leave your email, we'll be in touch" required>
-        <button type="submit">Submit</button>
-      </form>
-      <p class="newsletter-note" id="newsletter-note"></p>
-    </div>
-
+  <div class="about">
+    <span class="name" id="name" role="button" tabindex="0" aria-label="Lagosta — click anywhere to flip the colours">LAGOSTA</span> is a publishing house in the making that puts a few projects out into the world, like the
+    <a href="https://artbookfairdatabase.lagosta.press" target="_blank" rel="noopener">Art Book Fair Database</a>
+    and
+    <a href="https://www.lobsterislobster.online" target="_blank" rel="noopener">Lobster is Lobster</a>.
+    Write to us at <a href="mailto:hello@lagosta.press">hello@lagosta.press</a>,
+    follow <a href="https://www.instagram.com/lagosta.press" target="_blank" rel="noopener">@lagosta.press</a>,
+    or leave your email
+    <form class="newsletter-form" id="newsletter-form"><input type="email" id="newsletter-email" placeholder="you@email.com" aria-label="Your email" required><button type="submit" aria-label="Subscribe"><span class="ok">OK</span></button></form>
+    and we’ll be in touch.
   </div>
-
+  <p class="newsletter-note" id="newsletter-note" aria-live="polite"></p>
 </div>
 
 <script>
-  // LAGOSTA logo — arranged in a row, each letter bobbing on its own timing
-  const word = ['L', 'A', 'G', 'O', 'S', 'T', 'A'];
-  const logo = document.getElementById('logo');
-  const letterEls = [];
-
-  word.forEach((char) => {
-    const el = document.createElement('div');
-    el.className = 'logo-letter';
-    el.textContent = char;
-
-    const duration = 4.5 + Math.random() * 3; // 4.5s - 7.5s
-    const delay = Math.random() * 6;           // 0s - 6s
-    el.style.animationDuration = duration + 's';
-    el.style.animationDelay = '-' + delay + 's';
-
-    logo.appendChild(el);
-    letterEls.push(el);
+{
+  // LAGOSTA — split into letters, each one cycling through the hue wheel at its own offset
+  const name = document.getElementById('name');
+  const letters = name.textContent.split('').map((ch) => {
+    const s = document.createElement('span');
+    s.textContent = ch;
+    s.setAttribute('aria-hidden', 'true');
+    return s;
   });
+  name.textContent = '';
+  letters.forEach((s) => name.appendChild(s));
 
-  // Hidden word "PRESS" sits behind the AGOST circles (indices 1-5) and only
-  // peeks out for an instant while a circle bounces away from its resting spot.
-  const pressWord = ['P', 'R', 'E', 'S', 'S'];
-  const pressIndices = [1, 2, 3, 4, 5]; // A, G, O, S, T
-  const pressEls = pressWord.map((char) => {
-    const span = document.createElement('span');
-    span.className = 'logo-press';
-    span.textContent = char;
-    span.setAttribute('aria-hidden', 'true');
-    logo.appendChild(span);
-    return span;
-  });
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rand = (a, b) => a + Math.random() * (b - a);
 
-  function positionPressLetters(){
-    const logoRect = logo.getBoundingClientRect();
-    pressIndices.forEach((letterIndex, i) => {
-      const rect = letterEls[letterIndex].getBoundingClientRect();
-      const centerX = rect.left + rect.width / 2 - logoRect.left;
-      pressEls[i].style.left = centerX + 'px';
-    });
+  // Each letter keeps its own random colour and swaps it at its own random moment.
+  // Saturation and lightness wander too, so the combinations come out odd, not rainbow.
+  const hues = letters.map(() => rand(0, 360));
+
+  function colourFor(i){
+    const base = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--light'));
+    const light = base + rand(-12, 8);
+    const sat = rand(35, 100);
+    return `hsl(${hues[i]}, ${sat}%, ${light}%)`;
   }
 
-  positionPressLetters();
-
-  // Make the email field + submit button match the logo's width exactly
-  const newsletterForm = document.getElementById('newsletter-form');
-
-  function matchFormWidthToLogo(){
-    newsletterForm.style.width = logo.getBoundingClientRect().width + 'px';
+  function recolour(i){
+    hues[i] = (hues[i] + rand(70, 290)) % 360; // jump far from the last colour
+    letters[i].style.color = colourFor(i);
   }
 
-  function handleResize(){
-    matchFormWidthToLogo();
-    positionPressLetters();
+  function schedule(i){
+    setTimeout(() => { recolour(i); schedule(i); }, rand(500, 2600));
   }
 
-  matchFormWidthToLogo();
-  window.addEventListener('resize', handleResize);
+  function paint(){ letters.forEach((s, i) => { s.style.color = colourFor(i); }); }
 
-  // Clicking (or pressing Enter/Space on) the logo toggles between the two palettes
+  paint();
+  if (!reduce) letters.forEach((s, i) => schedule(i));
+
+  // Clicking (or Enter/Space on) LAGOSTA toggles between the two palettes
   const palettes = [
-    { bg: '#204b34', ink: '#bfe4ff' }, // green / light blue (default)
-    { bg: '#bfe4ff', ink: '#204b34' }, // light blue / green (negative)
+    { bg: '#204b34', ink: '#bfe4ff', light: '66%' }, // green / light blue (default)
+    { bg: '#bfe4ff', ink: '#204b34', light: '38%' }, // light blue / green (negative)
   ];
   let paletteIndex = 0;
 
-  function applyPalette(i){
-    document.documentElement.style.setProperty('--bg', palettes[i].bg);
-    document.documentElement.style.setProperty('--ink', palettes[i].ink);
-  }
-
   function cyclePalette(){
     paletteIndex = (paletteIndex + 1) % palettes.length;
-    applyPalette(paletteIndex);
+    const p = palettes[paletteIndex];
+    const r = document.documentElement.style;
+    r.setProperty('--bg', p.bg);
+    r.setProperty('--ink', p.ink);
+    r.setProperty('--light', p.light);
+    paint();
   }
 
-  logo.addEventListener('click', cyclePalette);
-  logo.addEventListener('keydown', (e) => {
+  // Click anywhere on the page (except links and the email form) to flip into negative
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('a, form')) return;
+    cyclePalette();
+  });
+  name.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       cyclePalette();
@@ -357,9 +225,10 @@ posthog.init('phc_BPheaw5UJuMNDNGbrvy6KgBWWTsx3HJW5XJjXBpmrszc',{api_host:'https
     const email = emailInput.value.trim();
     if (!email) return;
 
-    const originalLabel = submitButton.textContent;
+    const okEl = submitButton.querySelector('.ok');
+    const originalLabel = okEl.textContent;
     submitButton.disabled = true;
-    submitButton.textContent = '...';
+    okEl.textContent = '…';
     note.textContent = '';
 
     try {
@@ -371,20 +240,16 @@ posthog.init('phc_BPheaw5UJuMNDNGbrvy6KgBWWTsx3HJW5XJjXBpmrszc',{api_host:'https
         },
         body: new URLSearchParams({ email_address: email }),
       });
-
-      if (response.ok) {
-        note.textContent = "Thanks — you're in.";
-        form.reset();
-      } else {
-        note.textContent = 'Something went wrong. Try again in a moment.';
-      }
+      note.textContent = response.ok ? "Thanks — you're in." : 'Something went wrong. Try again in a moment.';
+      if (response.ok) form.reset();
     } catch (err) {
       note.textContent = 'Something went wrong. Try again in a moment.';
     } finally {
       submitButton.disabled = false;
-      submitButton.textContent = originalLabel;
+      okEl.textContent = originalLabel;
     }
   });
+}
 </script>
 
 </body>
